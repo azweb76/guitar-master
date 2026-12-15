@@ -2,7 +2,19 @@
 
 Personal acoustic guitar coach for iPhone. The guitar is the instrument; the phone is the coach, tuner, chord/tab reader and practice log. It **listens through the microphone** and tells you, as you play, whether you hit the note or chord the lesson asked for. Native SwiftUI iOS app (iPhone + iPad), sibling to [PianoMaster](https://github.com/azweb76/piano-master) and [Arizona Fit](https://github.com/azweb76/fitness-master) with the same Apple-HIG design system.
 
-**Status:** Design. No app code yet. Next: Phase 0 listening spike on a real iPhone.
+**Status:** Phase 0 listening spike built: pitch, onset and chord detection with a test screen, passing 24 tests on synthesised guitar audio. Next: run it on an iPhone with a real acoustic and record fixtures ([spike notes](internal/phase0-listening-spike-notes.md)).
+
+## Open in Xcode
+
+1. Open `GuitarMaster.xcodeproj` with Xcode 16+ (synchronized folders: new files under `GuitarMaster/`, `Core/` and `GuitarMasterTests/` are picked up automatically)
+2. Select an iPhone simulator (plays a synthesised **Mock** guitar) or your iPhone (**Mic**)
+3. Run, then **Start listening**
+
+Signing uses team `672CH36BRP`; to use another team, create `Config/Local.xcconfig` (git-ignored) with `DEVELOPMENT_TEAM = <team ID>`.
+
+## Tests
+
+`GuitarMasterTests` (⌘U) drives the listening engine with synthesised plucks, strums, noise and clicks. `Core/` is pure Swift + Accelerate (no UIKit/AVFoundation).
 
 ## Phase map
 
@@ -20,3 +32,4 @@ Personal acoustic guitar coach for iPhone. The guitar is the instrument; the pho
 - [Project preferences](docs/project-preferences.md) — locked product decisions
 - [Implementation plan](plans/guitar-master.plan.md) — phased todos
 - [Design system tokens](docs/design-system/hig-tokens.md)
+- [Phase 0 listening spike notes](internal/phase0-listening-spike-notes.md) — what's built, results, tuned values, on-device checklist
