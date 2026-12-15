@@ -56,7 +56,7 @@ final class LessonListener {
     /// Strum direction for the strum at `onsetTime`, using the chord the lesson expects there.
     private func stroke(at onsetTime: Double) -> StrokeDetector.Result? {
         guard let start = lesson.gridStart, let bpm = lesson.currentBPM,
-              let name = lesson.chord(atBeat: Int((onsetTime - start) / (60 / bpm))), let shape = ChordShape.named(name),
+              let name = lesson.chord(atBeat: Int((onsetTime - start) / (60 / bpm))), let shape = ChordShape.named(name, on: lesson.guitar.tuning),
               let clip = engine.samples(from: onsetTime - 0.1, to: onsetTime + 0.2) else { return nil }
         return StrokeDetector.detect(clip, sampleRate: engine.sampleRate, frequencies: StrokeDetector.frequencies(for: shape, guitar: lesson.guitar))
     }

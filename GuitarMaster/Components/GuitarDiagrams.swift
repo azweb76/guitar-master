@@ -23,7 +23,7 @@ struct ChordDiagramView: View {
                 let rows = 4
                 let topPad: CGFloat = size.height * 0.14
                 let w = size.width, h = size.height - topPad
-                let colStep = w / 6.4, x0 = colStep * 0.6
+                let colStep = w / 7, x0 = colStep
                 let rowStep = h / CGFloat(rows)
                 // Nut or position
                 let nutRect = CGRect(x: x0, y: topPad - (base == 1 ? 3 : 1), width: colStep * 5, height: base == 1 ? 4 : 1)
@@ -50,11 +50,13 @@ struct ChordDiagramView: View {
                     }
                 }
                 if base > 1 {
-                    ctx.draw(Text("\(base)fr").font(.caption2).foregroundStyle(.secondary), at: CGPoint(x: x0 + colStep * 5.55, y: topPad + rowStep / 2))
+                    ctx.draw(Text("\(base)fr").font(compact ? .system(size: 8) : .caption2).foregroundStyle(.secondary),
+                             at: CGPoint(x: x0 + colStep * 5 + 3, y: topPad + rowStep / 2), anchor: .leading)
                 }
             }
             .frame(width: compact ? 64 : 150, height: compact ? 72 : 170)
         }
+        .frame(maxWidth: compact ? nil : .infinity)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)
     }

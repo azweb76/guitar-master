@@ -50,6 +50,19 @@ Phased todos. Design and rationale: [docs/guitar-master-design.md](../docs/guita
 - [x] Saved data decodes tolerantly (older files load after new fields are added)
 - [ ] Tune stroke detection on real strums (fixtures)
 
-## Phase 3+
+## Phase 3 — Scales, tabs, tunings, household, iCloud, Siri, iPad, App Store
+
+- [x] Scales track: C and G major, E minor pentatonic, A minor pentatonic box 1
+- [x] Tab import: paste plain-text tab → play-along melody (`TabParser`), saved per person
+- [x] Alternate tunings: `ChordVoicer` finds open-position shapes for drop/open tunings (diagrams, grading and the synth follow); half-step-down reads like a capo; note and melody positions move to the guitar's tuning and capo
+- [x] Octave slips (heard an octave down over a ringing note) count as right
+- [x] Household: up to 6 people, each with their own practice file (Settings → People)
+- [x] iCloud sync for the device owner (`PracticeMerge` + CloudKit, opt-in; off for free teams via `Config/Local.xcconfig`)
+- [x] Siri / Shortcuts: today's session, next lesson, tuner, note finder
+- [x] iPad: sidebar-adaptable tabs, readable-width screens
+- [x] App Store: icon, version 1.0, Release drops Files sharing, listing / privacy policy / checklist, `scripts/testflight.sh`
+- [ ] Dan: App Store Connect record, TestFlight run with a real guitar
+
+## Phase 4
 
 See the design doc §7.

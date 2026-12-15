@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var app: AppModel
+    @EnvironmentObject private var sync: CloudSyncService
     @Environment(\.dismiss) private var dismiss
     @State private var confirmRestart = false
     @State private var confirmReset = false
@@ -9,6 +10,14 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    NavigationLink { HouseholdView() } label: {
+                        LabeledContent("People", value: app.household.active.name)
+                    }
+                } footer: {
+                    Text("Everyone who plays on this iPhone gets their own level, lessons and streak.")
+                }
+
                 Section("Guitars") {
                     ForEach(app.data.guitars) { guitar in
                         NavigationLink { GuitarDetailView(guitar: guitar) } label: {
@@ -43,6 +52,16 @@ struct SettingsView: View {
                     Button("Restart my path", role: .destructive) { confirmRestart = true }
                 } header: { Text("Level") } footer: {
                     Text("A retake can only move you forward. Restart my path clears lesson progress and lets the benchmark place you lower; your streak and history stay.")
+                }
+
+                if CloudSyncService.isAvailable {
+                    Section {
+                        Toggle("Sync with iCloud", isOn: $sync.isEnabled)
+                        if sync.isEnabled { LabeledContent("Status", value: sync.status.text) }
+                    } header: { Text("iCloud") } footer: {
+                        Text(app.isOwnerActive ? "Your progress, guitars and tabs follow you to your other devices. Only \(app.household.members[0].name)'s practice syncs."
+                             : "Only \(app.household.members[0].name)'s practice syncs; other people stay on this iPhone.")
+                    }
                 }
 
                 Section {

@@ -115,6 +115,7 @@ struct ProgressTabView: View {
                     }
                 }
                 .padding(DesignTokens.spaceMD)
+                .readableWidth()
             }
             .background(DesignTokens.groupedBackground)
             .navigationTitle("Progress")

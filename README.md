@@ -2,7 +2,7 @@
 
 Personal acoustic guitar coach for iPhone. The guitar is the instrument; the phone is the coach, tuner, chord/tab reader and practice log. It **listens through the microphone** and tells you, as you play, whether you hit the note or chord the lesson asked for. Native SwiftUI iOS app (iPhone + iPad), sibling to [PianoMaster](https://github.com/azweb76/piano-master) and [Arizona Fit](https://github.com/azweb76/fitness-master) with the same Apple-HIG design system.
 
-**Status:** Phases 1–2 built: onboarding, add/switch guitars by listening, tuner, free play, five tracks (Meet Your Guitar, First Notes, Open Chords, Strumming, Songs), live-graded lessons, placement benchmark, games, trouble spots, daily sessions, streak and progress. All tested on synthesised guitar audio; thresholds still need tuning on a real acoustic ([spike notes](internal/phase0-listening-spike-notes.md)).
+**Status:** Phases 1–3 built: onboarding, add/switch guitars by listening, tuner, free play, six tracks (Meet Your Guitar, First Notes, Open Chords, Strumming, Songs, Scales), live-graded lessons, placement benchmark, games, trouble spots, daily sessions, tab import, alternate tunings, household profiles, iCloud sync, Siri and iPad layout, streak and progress. Release steps: [docs/app-store/release-checklist.md](docs/app-store/release-checklist.md). All tested on synthesised guitar audio; thresholds still need tuning on a real acoustic ([spike notes](internal/phase0-listening-spike-notes.md)).
 
 ## Open in Xcode
 

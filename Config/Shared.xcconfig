@@ -2,7 +2,7 @@
 
 PRODUCT_NAME = GuitarMaster
 PRODUCT_BUNDLE_IDENTIFIER = com.danclayton.GuitarMaster
-MARKETING_VERSION = 0.1
+MARKETING_VERSION = 1.0
 CURRENT_PROJECT_VERSION = 1
 IPHONEOS_DEPLOYMENT_TARGET = 17.0
 TARGETED_DEVICE_FAMILY = 1,2
@@ -11,8 +11,17 @@ SWIFT_VERSION = 5.0
 
 INFOPLIST_FILE = GuitarMaster/Info.plist
 GENERATE_INFOPLIST_FILE = NO
-// No entitlements yet (no iCloud / App Group in Phase 0). Sign on another team by creating
-// Config/Local.xcconfig (git-ignored) with: DEVELOPMENT_TEAM = <team ID>
+// Debug builds share the Documents folder (fixture recordings) in Files/Finder; Release doesn't.
+INFOPLIST_PREPROCESS = YES
+// iCloud sync is on: team 672CH36BRP is a paid Apple Developer Program team. To sign on another
+// team, or a free personal team, create Config/Local.xcconfig (git-ignored) with:
+//   DEVELOPMENT_TEAM = <team ID>
+//   GM_ENTITLEMENTS = GuitarMaster/GuitarMaster.entitlements
+//   GM_EXTRA_CONDITIONS =
+// (iCloud sync then hides itself in Settings).
+GM_ENTITLEMENTS = GuitarMaster/GuitarMaster-iCloud.entitlements
+GM_EXTRA_CONDITIONS = ICLOUD_SYNC
+CODE_SIGN_ENTITLEMENTS = $(GM_ENTITLEMENTS)
 CODE_SIGN_STYLE = Automatic
 DEVELOPMENT_TEAM = 672CH36BRP
 

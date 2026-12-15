@@ -53,6 +53,7 @@ struct TodayView: View {
                     }
                 }
                 .padding(DesignTokens.spaceMD)
+                .readableWidth()
             }
             .background(DesignTokens.groupedBackground)
             .navigationTitle("Today")

@@ -78,6 +78,7 @@ struct LessonView: View {
                 ScrollView {
                     StepTargetView(step: step, model: model, leftHanded: app.data.profile.isLeftHanded)
                         .padding(DesignTokens.spaceMD)
+                        .readableWidth()
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 if case .info = step {} else { FeedbackBanner(feedback: model.feedback) }
@@ -166,7 +167,7 @@ struct StepTargetView: View {
 
             case .chord(let name, let prompt):
                 if let prompt { Text(prompt).font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center) }
-                if let shape = ChordShape.named(name) {
+                if let shape = ChordShape.named(name, on: model.guitar.tuning) {
                     ChordDiagramView(shape: shape, leftHanded: leftHanded).gmCard().frame(maxWidth: 260)
                 }
 
@@ -211,10 +212,10 @@ struct StepTargetView: View {
             Text("One strum per beat").font(.title3).foregroundStyle(.secondary)
         }
         HStack(alignment: .top, spacing: DesignTokens.spaceLG) {
-            if let shape = ChordShape.named(current) {
+            if let shape = ChordShape.named(current, on: model.guitar.tuning) {
                 ChordDiagramView(shape: shape, leftHanded: leftHanded).gmCard().frame(maxWidth: 220)
             }
-            if let next, next != current, let shape = ChordShape.named(next) {
+            if let next, next != current, let shape = ChordShape.named(next, on: model.guitar.tuning) {
                 VStack {
                     Text("Next").font(.caption).foregroundStyle(.secondary)
                     ChordDiagramView(shape: shape, leftHanded: leftHanded, compact: true)

@@ -11,6 +11,12 @@ struct PracticeData: Codable, Hashable, Sendable {
     var placementHistory: [PlacementRecord] = []
     /// Best game scores by game id.
     var gameBests: [String: Int] = [:]
+    /// Tabs the player imported (Phase 3).
+    var importedTabs: [Lesson] = []
+    // iCloud merge bookkeeping (Phase 3).
+    var profileUpdatedAt: Date?
+    var deletedGuitarIDs: Set<UUID> = []
+    var deletedTabIDs: Set<String> = []
 
     struct Profile: Codable, Hashable, Sendable {
         var hasCompletedOnboarding = false
@@ -172,7 +178,7 @@ struct PracticeStats: Sendable {
 // Tolerant decoding: files from older versions (missing newer keys) still load.
 extension PracticeData {
     enum CodingKeys: String, CodingKey {
-        case profile, guitars, activeGuitarID, lessons, sessions, placement, placementHistory, gameBests
+        case profile, guitars, activeGuitarID, lessons, sessions, placement, placementHistory, gameBests, importedTabs, profileUpdatedAt, deletedGuitarIDs, deletedTabIDs
     }
 
     init(from decoder: Decoder) throws {
@@ -186,6 +192,10 @@ extension PracticeData {
         placement = try c.decodeIfPresent(Placement.Outcome.self, forKey: .placement)
         placementHistory = try c.decodeIfPresent([PlacementRecord].self, forKey: .placementHistory) ?? []
         gameBests = try c.decodeIfPresent([String: Int].self, forKey: .gameBests) ?? [:]
+        importedTabs = try c.decodeIfPresent([Lesson].self, forKey: .importedTabs) ?? []
+        profileUpdatedAt = try c.decodeIfPresent(Date.self, forKey: .profileUpdatedAt)
+        deletedGuitarIDs = try c.decodeIfPresent(Set<UUID>.self, forKey: .deletedGuitarIDs) ?? []
+        deletedTabIDs = try c.decodeIfPresent(Set<String>.self, forKey: .deletedTabIDs) ?? []
     }
 }
 
@@ -207,7 +217,7 @@ extension PracticeData.Profile {
 
 extension Guitar {
     enum CodingKeys: String, CodingKey {
-        case id, name, tuning, referenceHz, capo, sensitivityGate, latencyOffset, lastTuned
+        case id, name, tuning, referenceHz, capo, sensitivityGate, latencyOffset, lastTuned, updatedAt
     }
 
     init(from decoder: Decoder) throws {
@@ -220,6 +230,7 @@ extension Guitar {
         sensitivityGate = try c.decodeIfPresent(Double.self, forKey: .sensitivityGate) ?? 0.004
         latencyOffset = try c.decodeIfPresent(Double.self, forKey: .latencyOffset) ?? 0
         lastTuned = try c.decodeIfPresent(Date.self, forKey: .lastTuned)
+        updatedAt = try c.decodeIfPresent(Date.self, forKey: .updatedAt)
     }
 }
 

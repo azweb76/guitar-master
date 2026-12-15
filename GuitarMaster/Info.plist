@@ -26,10 +26,12 @@
 	<string>public.app-category.music</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Guitar Master listens to your guitar to hear which notes and chords you play. Sound is analysed on your iPhone and never sent anywhere.</string>
+#ifndef GM_RELEASE
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
+#endif
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

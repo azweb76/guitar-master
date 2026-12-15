@@ -14,6 +14,8 @@ struct Guitar: Codable, Hashable, Identifiable, Sendable {
     /// Measured round trip from a sound to our onset timestamp, subtracted when grading timing.
     var latencyOffset: Double = 0
     var lastTuned: Date?
+    /// Last edit, for iCloud merges.
+    var updatedAt: Date?
 
     /// "Standard" / "DADGAD" / "D A D G B D", plus capo and pitch when they're not the defaults.
     var tuningSummary: String {

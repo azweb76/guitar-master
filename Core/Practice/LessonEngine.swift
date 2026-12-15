@@ -128,8 +128,10 @@ struct LessonEngine: Sendable {
     // MARK: Notes
 
     /// Is `heard` the pitch we asked for? Low strings may be heard an octave up (design §5.6): accept it.
+    /// The detector's known octave slips count as right: a low string's strong 2nd harmonic reads an
+    /// octave up, and a note heard over the previous one still ringing can read an octave down.
     private func matches(_ heard: Int, _ wanted: Int) -> Bool {
-        heard == wanted || (wanted < 50 && heard == wanted + 12)
+        heard == wanted || (wanted < 50 && heard == wanted + 12) || (wanted >= 50 && heard == wanted - 12)
     }
 
     mutating func handle(note event: NoteEvent) -> LessonFeedback? {
@@ -206,7 +208,7 @@ struct LessonEngine: Sendable {
         guard let step = currentStep else { return nil }
         switch step {
         case .chord(let name, _):
-            guard let shape = ChordShape.named(name) else { return nil }
+            guard let shape = ChordShape.named(name, on: guitar.tuning) else { return nil }
             outcomes[stepIndex].attempts += 1
             let judgement = judge(observation, shape)
             switch judgement.verdict {
@@ -244,7 +246,8 @@ struct LessonEngine: Sendable {
     }
 
     private func judge(_ observation: ChromaMatcher.Observation, _ shape: ChordShape) -> ChromaMatcher.Judgement {
-        ChromaMatcher.judge(observation, expected: shape, tuning: guitar.tuning, capo: guitar.capo, settings: chordSettings)
+        let rivals = ChordShape.openChords.compactMap { ChordShape.named($0.name, on: guitar.tuning) }
+        return ChromaMatcher.judge(observation, expected: shape, candidates: rivals, tuning: guitar.tuning, capo: guitar.capo, settings: chordSettings)
     }
 
     private func closeMessage(_ j: ChromaMatcher.Judgement) -> String {
@@ -272,7 +275,7 @@ struct LessonEngine: Sendable {
         guard !gradedBeats.contains(beat) else { return nil }
         gradedBeats.insert(beat)
         let name = chordAt(beat)
-        guard let shape = ChordShape.named(name) else { return nil }
+        guard let shape = ChordShape.named(name, on: guitar.tuning) else { return nil }
         outcomes[stepIndex].attempts += 1
         let j = judge(observation, shape)
         let deltaMs = (t - (start + Double(beat) * beatDur)) * 1000

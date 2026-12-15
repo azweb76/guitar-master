@@ -158,6 +158,12 @@ struct ListeningSpikeView: View {
 
     // MARK: Fixtures
 
+    #if DEBUG
+    private static let fixtureNote = "Saved to Files → On My iPhone → Guitar Master → Fixtures. Recordings stay on this phone until you share them."
+    #else
+    private static let fixtureNote = "Recordings stay on this phone until you share them with the share button."
+    #endif
+
     private var fixturesCard: some View {
         VStack(alignment: .leading, spacing: DesignTokens.spaceSM) {
             Text("Fixtures").font(DesignTokens.TypeStyle.title)
@@ -171,8 +177,7 @@ struct ListeningSpikeView: View {
                     Label(model.isRecording ? "Stop recording" : "Record", systemImage: model.isRecording ? "stop.circle.fill" : "record.circle")
                 }
                 .tint(model.isRecording ? DesignTokens.wrong : DesignTokens.accent)
-                Text("Saved to Files → On My iPhone → Guitar Master → Fixtures. Recordings stay on this phone until you share them.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                Text(Self.fixtureNote).font(.footnote).foregroundStyle(.secondary)
             } else {
                 Text("Start the mic to record fixtures from your guitar.").font(.footnote).foregroundStyle(.secondary)
             }

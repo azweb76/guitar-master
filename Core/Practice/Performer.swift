@@ -27,7 +27,7 @@ struct Performer {
     }
 
     private mutating func strum(_ name: String, length: Double = 1.4, upstroke: Bool = false) -> [Float] {
-        guard let shape = ChordShape.named(name) else { return [] }
+        guard let shape = ChordShape.named(name, on: guitar.tuning) else { return [] }
         return synth.strum(shape, tuning: soundingTuning, duration: length, spread: 0.011, upstroke: upstroke)
     }
 

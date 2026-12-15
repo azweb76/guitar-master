@@ -3,6 +3,7 @@ import SwiftUI
 /// Practice tab: free play, metronome, chord library, and the listening lab (the Phase 0 spike).
 struct PracticeView: View {
     @EnvironmentObject private var app: AppModel
+    @State private var importing = false
 
     var body: some View {
         NavigationStack {
@@ -25,6 +26,20 @@ struct PracticeView: View {
                     }
                 }
                 Section {
+                    ForEach(app.data.importedTabs) { tab in
+                        Button { app.start(tab) } label: {
+                            VStack(alignment: .leading) {
+                                Text(tab.title)
+                                Text(tab.summary).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    .onDelete { app.deleteTabs(at: $0) }
+                    Button("Import tab", systemImage: "square.and.arrow.down") { importing = true }
+                } header: {
+                    Text("Your tabs")
+                }
+                Section {
                     NavigationLink { FreePlayView() } label: {
                         Label("Free play", systemImage: "waveform")
                     }
@@ -44,6 +59,7 @@ struct PracticeView: View {
                 }
             }
             .navigationTitle("Practice")
+            .sheet(isPresented: $importing) { TabImportView() }
             .toolbar { ToolbarItem(placement: .topBarTrailing) { GuitarSwitcher() } }
         }
     }
