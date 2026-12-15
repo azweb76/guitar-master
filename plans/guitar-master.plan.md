@@ -21,21 +21,23 @@ Phased todos. Design and rationale: [docs/guitar-master-design.md](../docs/guita
 
 ## Phase 1 — MVP
 
-- [ ] App shell: `AppModel`, `RootView`, tab bar (Today, Learn, Practice, Tuner, Progress) + Settings
-- [ ] Onboarding: welcome → mic permission → add guitar → placement benchmark → Today
-- [ ] Guitars: `Guitar` model, `GuitarStore`, Listen-to-my-guitar flow, known-tuning recogniser, tuned-to-itself handling, `GuitarSwitcher`, per-guitar calibration
-- [ ] Tuner
-- [ ] Free play (notes and chord names on the fretboard)
-- [ ] Fretboard, chord diagram and tab views (left-handed mirroring)
-- [ ] `PluckSynth` (Karplus–Strong) demo tones; grading pauses while it plays
-- [ ] Port `PracticeEngine`, `TimingGrade`, `PracticeScoring`, `Metronome` from PianoMaster; add "close" result and chord/onset events
-- [ ] Meet Your Guitar experiences 1–9
-- [ ] First Notes track
-- [ ] Open Chords track (Em, Am, E, A, D, G, C, Dm, F) and chord-change drills
-- [ ] Basic Strumming track (on-beat, then D D U U D U)
-- [ ] Placement benchmark Levels 0–7, "I haven't learned this yet", "I already play", retake rules
-- [ ] Streak, daily goal, Progress basics (minutes, accuracy, chord changes per minute)
-- [ ] Unit tests on fixtures for detector, matcher, stabilizer, benchmark placement
+- [x] App shell: `AppModel`, `RootView`, tab bar (Today, Learn, Practice, Tuner, Progress) + Settings
+- [x] Onboarding: welcome → mic permission → add guitar → where to start (never played / benchmark / already play)
+- [x] Guitars: `Guitar` model (saved in `PracticeData`), Listen-to-my-guitar flow, known-tuning recogniser, tuned-to-itself handling, `GuitarSwitcher`, per-guitar calibration (room level, click latency)
+- [x] Tuner
+- [x] Free play (notes and chord names on the fretboard)
+- [x] Fretboard, chord diagram and tab views (left-handed mirroring)
+- [x] Demo tones ("Hear it", Karplus–Strong); grading ignores the speaker while it plays
+- [x] `LessonEngine` (PianoMaster's `TimingGrade` windows; right / close / wrong; notes, melodies, chords, chord changes, strum patterns, tune-up) + `LessonListener` glue, metronome with count-in and click blanking
+- [x] Meet Your Guitar experiences 1–9
+- [x] First Notes track
+- [x] Open Chords track (Em, Am, E, A, D, G, C, Dm, F) and chord-change drills
+- [x] Basic Strumming track (on-beat, then D D U U D U)
+- [x] Placement benchmark Levels 0–7, "I haven't learned this yet", "I already play", retake rules
+- [x] Streak, daily goal, daily reminder, Progress basics (minutes, accuracy, chord changes per minute)
+- [x] Simulator: scripted synth guitar plays each lesson (with occasional slips) so every screen works without a guitar
+- [x] Tests: every lesson and placement level played end to end through the engine by the synth; engine, placement, streak, unlock rules
+- [ ] Fixture tests on Dan's real recordings (blocked on Phase 0 recordings)
 
 ## Phase 2+
 

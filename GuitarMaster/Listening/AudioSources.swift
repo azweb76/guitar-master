@@ -79,6 +79,20 @@ final class MicrophoneSource: AudioSource, @unchecked Sendable {
         return when + AVAudioTime.hostTime(forSeconds: output)
     }
 
+    /// Plays synthesised audio (demo tones) through the speaker. Returns the host time it starts.
+    @discardableResult
+    func play(samples: [Float]) -> UInt64? {
+        guard engine.isRunning, !samples.isEmpty else { return nil }
+        let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1)!
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)) else { return nil }
+        buffer.frameLength = AVAudioFrameCount(samples.count)
+        samples.withUnsafeBufferPointer { buffer.floatChannelData![0].update(from: $0.baseAddress!, count: samples.count) }
+        if !clickPlayer.isPlaying { clickPlayer.play() }
+        let when = mach_absolute_time() + AVAudioTime.hostTime(forSeconds: 0.02)
+        clickPlayer.scheduleBuffer(buffer, at: AVAudioTime(hostTime: when), options: [], completionHandler: nil)
+        return when
+    }
+
     func startRecording(to url: URL) throws {
         let format = engine.inputNode.outputFormat(forBus: 0)
         let settings: [String: Any] = [

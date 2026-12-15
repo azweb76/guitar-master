@@ -17,8 +17,9 @@ struct GuitarSynth {
                         decay: Double = 0.996, brightness: Double = 0.5, fundamentalWeight: Double = 1) -> [Float] {
         let count = Int(duration * sampleRate)
         let period = sampleRate / frequency
-        // Two-point averaging adds half a sample of delay; compensate so the pitch is exact.
-        let delay = period - 0.5
+        // The loop reads the oldest sample and averages it with the one after it (one sample newer),
+        // so the line plus filter delays intDelay − 0.5, plus the allpass's `frac`. Make that the period.
+        let delay = period + 0.5
         let intDelay = Int(delay)
         let frac = delay - Double(intDelay)
         // First-order allpass for the fractional part.

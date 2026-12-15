@@ -2,13 +2,15 @@
 
 Personal acoustic guitar coach for iPhone. The guitar is the instrument; the phone is the coach, tuner, chord/tab reader and practice log. It **listens through the microphone** and tells you, as you play, whether you hit the note or chord the lesson asked for. Native SwiftUI iOS app (iPhone + iPad), sibling to [PianoMaster](https://github.com/azweb76/piano-master) and [Arizona Fit](https://github.com/azweb76/fitness-master) with the same Apple-HIG design system.
 
-**Status:** Phase 0 listening spike built: pitch, onset and chord detection with a test screen, passing 24 tests on synthesised guitar audio. Next: run it on an iPhone with a real acoustic and record fixtures ([spike notes](internal/phase0-listening-spike-notes.md)).
+**Status:** Phase 1 MVP built: onboarding, add/switch guitars by listening, tuner, free play, four tracks (Meet Your Guitar, First Notes, Open Chords, Strumming), live-graded lessons, placement benchmark, streak and progress. All tested on synthesised guitar audio; thresholds still need tuning on a real acoustic ([spike notes](internal/phase0-listening-spike-notes.md)).
 
 ## Open in Xcode
 
 1. Open `GuitarMaster.xcodeproj` with Xcode 16+ (synchronized folders: new files under `GuitarMaster/`, `Core/` and `GuitarMasterTests/` are picked up automatically)
-2. Select an iPhone simulator (plays a synthesised **Mock** guitar) or your iPhone (**Mic**)
-3. Run, then **Start listening**
+2. Select an iPhone simulator or your iPhone
+3. Run. In the simulator a synthesised guitar plays along: lessons play themselves (with the odd mistake), and tuner strings and Free play are tap-to-play. On an iPhone the app listens through the mic
+
+Launch arguments: `-skipOnboarding` (straight to the tabs with a standard-tuned guitar), `-resetData`.
 
 Signing uses team `672CH36BRP`; to use another team, create `Config/Local.xcconfig` (git-ignored) with `DEVELOPMENT_TEAM = <team ID>`.
 

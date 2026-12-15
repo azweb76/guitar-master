@@ -5,8 +5,7 @@ struct ListeningSpikeView: View {
     @StateObject private var model = ListeningSpikeModel()
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
+        ScrollView {
                 VStack(spacing: DesignTokens.spaceMD) {
                     sourceCard
                     noteCard
@@ -18,8 +17,7 @@ struct ListeningSpikeView: View {
                 .padding(DesignTokens.spaceMD)
             }
             .background(DesignTokens.groupedBackground)
-            .navigationTitle("Listening spike")
-        }
+            .navigationTitle("Listening lab")
     }
 
     // MARK: Source
@@ -197,25 +195,6 @@ struct ListeningSpikeView: View {
 }
 
 // MARK: - Pieces
-
-private struct LevelMeter: View {
-    var db: Double
-    var gateDB: Double
-
-    var body: some View {
-        GeometryReader { geo in
-            let fraction = max(0, min(1, (db + 70) / 70))
-            let gateX = max(0, min(1, (gateDB + 70) / 70)) * geo.size.width
-            ZStack(alignment: .leading) {
-                Capsule().fill(.quaternary)
-                Capsule().fill(db >= gateDB ? DesignTokens.right : Color.secondary).frame(width: geo.size.width * fraction)
-                Rectangle().fill(.primary.opacity(0.5)).frame(width: 2).offset(x: gateX)
-            }
-        }
-        .frame(height: 8)
-        .accessibilityLabel("Input level \(Int(db)) dB")
-    }
-}
 
 private struct CentsMeter: View {
     var cents: Double?
