@@ -45,6 +45,9 @@ SONGS, SCALES AND TABS
 • Paste guitar tab and play along with it
 
 PRACTICE TOOLS
+• Backing tracks: bass and drums to strum along with
+• Apple Watch taps the beat on your wrist
+• Lesson timer on the Lock Screen
 • Chromatic tuner and guided tune-up
 • Metronome, chord library and free play that names what you play
 • Today's session: warm-up, next lesson, your trouble spots and a song
@@ -72,7 +75,7 @@ First release.
 
 ## Screenshots to capture
 
-iPhone 6.9" (required) and iPad 13" (required because the app runs on iPad).
+iPhone 6.9" (required), iPad 13" (required because the app runs on iPad) and Apple Watch (for the watch app).
 
 1. Today: streak, goal and next lesson
 2. A chord lesson with the diagram and "Right!" feedback
@@ -82,6 +85,8 @@ iPhone 6.9" (required) and iPad 13" (required because the app runs on iPad).
 6. Progress: practice calendar and accuracy chart
 7. Note finder game
 8. Tab import
+9. Backing tracks
+10. Watch: metronome
 
 ## App Privacy ("nutrition label")
 

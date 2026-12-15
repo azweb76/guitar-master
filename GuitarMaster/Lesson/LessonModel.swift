@@ -1,3 +1,4 @@
+import AVFoundation
 import Combine
 import Foundation
 import UIKit
@@ -154,6 +155,8 @@ final class LessonModel: ObservableObject {
                 if count == 0 {
                     let start = t + 4 * beatDur
                     self.gridStart = start
+                    WatchLink.shared.startMetronome(bpm: bpm, at: Date().addingTimeInterval(t - self.input.now))
+                    self.scheduleBackingTrack(at: start)
                     self.input.queue.async { [weak self] in self?.listener?.update { $0.startGrid(at: start) } }
                     if self.isSimulated, let step = self.engine.currentStep {
                         for clip in self.performer.clips(for: step) { self.input.play(clip.samples, at: start + clip.offset) }
@@ -169,7 +172,24 @@ final class LessonModel: ObservableObject {
         timer.resume()
     }
 
+    /// Backing track under a chord grid step, only through headphones (a speaker would reach the mic).
+    private func scheduleBackingTrack(at start: Double) {
+        guard BackingTrackSettings.inLessons, BackingTrackSettings.headphonesConnected, let bpm = engine.currentBPM else { return }
+        let track = BackingTrack()
+        let samples: [Float]
+        switch engine.currentStep {
+        case .chordChanges(let chords, let beatsPerChord, _, _):
+            samples = track.render(chords: chords, beatsPerBar: beatsPerChord, bars: engine.totalBeats / max(1, beatsPerChord), bpm: bpm)
+        case .strumming(_, let chords, _):
+            samples = track.render(chords: chords, bars: engine.totalBeats / 4, bpm: bpm)
+        default:
+            return
+        }
+        input.play(samples, at: start - AVAudioSession.sharedInstance().outputLatency)
+    }
+
     private func stopMetronome() {
+        if metronome != nil { WatchLink.shared.stopMetronome() }
         metronome?.cancel()
         metronome = nil
         timedState = .idle

@@ -63,6 +63,11 @@ Phased todos. Design and rationale: [docs/guitar-master-design.md](../docs/guita
 - [x] App Store: icon, version 1.0, Release drops Files sharing, listing / privacy policy / checklist, `scripts/testflight.sh`
 - [ ] Dan: App Store Connect record, TestFlight run with a real guitar
 
-## Phase 4
+## Phase 4 — Apple Watch metronome, Live Activity, backing tracks
 
-See the design doc §7.
+- [x] Apple Watch app (`GuitarMasterWatch`): haptic metronome, stronger tap on beat 1, tempo on the Digital Crown; follows the iPhone metronome and lesson count-ins over WatchConnectivity (`MetronomeCommand` / `MetronomeClock` in `Shared/`)
+- [x] Live Activity (`GuitarMasterWidgets`): lesson timer, step and target on the Lock Screen and in the Dynamic Island
+- [x] Backing tracks: synthesised bass and drums (`BackingTrack`), a Backing tracks screen to jam with (looped progressions, chords in time), and an opt-in band under timed chord steps with headphones
+- [x] Settings → Play along: Lock Screen timer, watch taps, backing band
+- [ ] Dan: try the watch taps on a real watch (no watchOS simulator runtime on this Mac); check the Live Activity on device
+

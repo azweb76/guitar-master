@@ -18,6 +18,7 @@ struct LessonView: View {
 
     @State private var finished: (LessonResult, Double)?
     @State private var bestBefore: Int?
+    @State private var activity = PracticeActivityController()
 
     var body: some View {
         NavigationStack {
@@ -54,8 +55,12 @@ struct LessonView: View {
                 }
             }
         }
-        .task { await model.start() }
-        .onDisappear { model.stop() }
+        .task {
+            await model.start()
+            activity.start(lesson: model.lesson, state: activityState)
+        }
+        .onDisappear { model.stop(); activity.end() }
+        .onChange(of: model.engine.stepIndex) { _, _ in activity.update(activityState) }
         .onChange(of: model.timeUp) { _, up in if up { finish() } }
         .onChange(of: model.engine.isFinished) { _, done in if done { finish() } }
     }
@@ -63,11 +68,17 @@ struct LessonView: View {
     private func finish() {
         guard finished == nil else { return }
         model.stop()
+        activity.end()
         var result = (model.engine.result, model.elapsed)
         if model.lesson.isGame { result.0.score = model.score }
         bestBefore = app.data.gameBests[model.lesson.id]
         onFinish(result.0, result.1)
         withAnimation { finished = result }
+    }
+
+    private var activityState: PracticeActivityAttributes.ContentState {
+        .init(step: min(model.engine.stepIndex + 1, model.lesson.steps.count), steps: model.lesson.steps.count,
+              target: PracticeActivityController.target(for: model.engine.currentStep), bpm: model.engine.currentBPM.map { Int($0) })
     }
 
     private var playing: some View {

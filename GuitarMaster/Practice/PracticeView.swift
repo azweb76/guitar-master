@@ -43,6 +43,9 @@ struct PracticeView: View {
                     NavigationLink { FreePlayView() } label: {
                         Label("Free play", systemImage: "waveform")
                     }
+                    NavigationLink { JamView() } label: {
+                        Label("Backing tracks", systemImage: "music.quarternote.3")
+                    }
                     NavigationLink { MetronomeView() } label: {
                         Label("Metronome", systemImage: "metronome")
                     }
@@ -139,8 +142,9 @@ struct MetronomeView: View {
 
     private func restart() {
         timer?.cancel()
+        WatchLink.shared.startMetronome(bpm: bpm, at: Date().addingTimeInterval(0.05))
         let t = DispatchSource.makeTimerSource(queue: .main)
-        t.schedule(deadline: .now(), repeating: 60 / bpm, leeway: .milliseconds(1))
+        t.schedule(deadline: .now() + 0.05, repeating: 60 / bpm, leeway: .milliseconds(1))
         t.setEventHandler {
             MainActor.assumeIsolated {
                 _ = input?.playClick()
@@ -156,6 +160,7 @@ struct MetronomeView: View {
         guard running else { return }
         timer?.cancel()
         timer = nil
+        WatchLink.shared.stopMetronome()
         input?.stop()
         input = nil
         running = false

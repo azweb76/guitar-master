@@ -42,7 +42,8 @@ struct ChordDiagramView: View {
                     case nil:
                         ctx.draw(Text("×").font(.caption2.bold()).foregroundStyle(.secondary), at: CGPoint(x: x, y: markerY))
                     case 0:
-                        ctx.stroke(Path(ellipseIn: CGRect(x: x - 4, y: markerY - 4, width: 8, height: 8)), with: .color(.secondary), lineWidth: 1.2)
+                        let r: CGFloat = compact ? 2.5 : 4
+                        ctx.stroke(Path(ellipseIn: CGRect(x: x - r, y: markerY - r, width: r * 2, height: r * 2)), with: .color(.secondary), lineWidth: compact ? 1 : 1.2)
                     case let f?:
                         let row = CGFloat(f - base) + 0.5
                         let d = min(colStep, rowStep) * 0.62

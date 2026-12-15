@@ -184,7 +184,7 @@ final class DemoOutput {
     private let player = AVAudioPlayerNode()
     private var format: AVAudioFormat?
 
-    func play(_ samples: [Float], sampleRate: Double) {
+    func play(_ samples: [Float], sampleRate: Double, loops: Bool = false) {
         if format?.sampleRate != sampleRate {
             engine.stop()
             if format != nil { engine.disconnectNodeOutput(player) } else { engine.attach(player) }
@@ -196,7 +196,12 @@ final class DemoOutput {
         buffer.frameLength = AVAudioFrameCount(samples.count)
         samples.withUnsafeBufferPointer { buffer.floatChannelData![0].update(from: $0.baseAddress!, count: samples.count) }
         if !engine.isRunning { try? engine.start() }
-        player.scheduleBuffer(buffer, completionHandler: nil)
+        player.scheduleBuffer(buffer, at: nil, options: loops ? .loops : [], completionHandler: nil)
         if !player.isPlaying { player.play() }
+    }
+
+    func stop() {
+        player.stop()
+        engine.stop()
     }
 }

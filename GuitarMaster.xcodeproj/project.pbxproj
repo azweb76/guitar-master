@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A6E000000000000000000112 /* GuitarMasterWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A6E000000000000000000111 /* GuitarMasterWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A6E000000000000000000212 /* GuitarMasterWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A6E000000000000000000211 /* GuitarMasterWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		A6E000000000000000000090 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -14,7 +19,46 @@
 			remoteGlobalIDString = A6E000000000000000000010;
 			remoteInfo = GuitarMaster;
 		};
+		A6E000000000000000000192 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A6E000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A6E000000000000000000110;
+			remoteInfo = GuitarMasterWidgets;
+		};
+		A6E000000000000000000292 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A6E000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A6E000000000000000000210;
+			remoteInfo = GuitarMasterWatch;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A6E000000000000000000115 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A6E000000000000000000112 /* GuitarMasterWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6E000000000000000000215 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				A6E000000000000000000212 /* GuitarMasterWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A6E000000000000000000011 /* GuitarMaster.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GuitarMaster.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -23,6 +67,10 @@
 		A6E000000000000000000042 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		A6E000000000000000000043 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		A6E000000000000000000044 /* Tests.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Tests.xcconfig; sourceTree = "<group>"; };
+		A6E000000000000000000045 /* Widgets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Widgets.xcconfig; sourceTree = "<group>"; };
+		A6E000000000000000000046 /* Watch.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Watch.xcconfig; sourceTree = "<group>"; };
+		A6E000000000000000000111 /* GuitarMasterWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GuitarMasterWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A6E000000000000000000211 /* GuitarMasterWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GuitarMasterWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -32,6 +80,20 @@
 				Info.plist,
 			);
 			target = A6E000000000000000000010 /* GuitarMaster */;
+		};
+		A6E000000000000000000134 /* Exceptions for "GuitarMasterWidgets" folder in "GuitarMasterWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A6E000000000000000000110 /* GuitarMasterWidgets */;
+		};
+		A6E000000000000000000234 /* Exceptions for "GuitarMasterWatch" folder in "GuitarMasterWatch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A6E000000000000000000210 /* GuitarMasterWatch */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -54,6 +116,27 @@
 			path = Core;
 			sourceTree = "<group>";
 		};
+		A6E000000000000000000033 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		A6E000000000000000000130 /* GuitarMasterWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A6E000000000000000000134 /* Exceptions for "GuitarMasterWidgets" folder in "GuitarMasterWidgets" target */,
+			);
+			path = GuitarMasterWidgets;
+			sourceTree = "<group>";
+		};
+		A6E000000000000000000230 /* GuitarMasterWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A6E000000000000000000234 /* Exceptions for "GuitarMasterWatch" folder in "GuitarMasterWatch" target */,
+			);
+			path = GuitarMasterWatch;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -71,6 +154,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A6E000000000000000000113 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6E000000000000000000213 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -80,6 +177,9 @@
 				A6E000000000000000000040 /* Config */,
 				A6E000000000000000000030 /* GuitarMaster */,
 				A6E000000000000000000032 /* Core */,
+				A6E000000000000000000033 /* Shared */,
+				A6E000000000000000000130 /* GuitarMasterWidgets */,
+				A6E000000000000000000230 /* GuitarMasterWatch */,
 				A6E000000000000000000031 /* GuitarMasterTests */,
 				A6E000000000000000000003 /* Products */,
 			);
@@ -90,6 +190,8 @@
 			children = (
 				A6E000000000000000000011 /* GuitarMaster.app */,
 				A6E000000000000000000021 /* GuitarMasterTests.xctest */,
+				A6E000000000000000000111 /* GuitarMasterWidgets.appex */,
+				A6E000000000000000000211 /* GuitarMasterWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -101,6 +203,8 @@
 				A6E000000000000000000042 /* Debug.xcconfig */,
 				A6E000000000000000000043 /* Release.xcconfig */,
 				A6E000000000000000000044 /* Tests.xcconfig */,
+				A6E000000000000000000045 /* Widgets.xcconfig */,
+				A6E000000000000000000046 /* Watch.xcconfig */,
 			);
 			path = Config;
 			sourceTree = "<group>";
@@ -115,14 +219,19 @@
 				A6E000000000000000000012 /* Sources */,
 				A6E000000000000000000013 /* Frameworks */,
 				A6E000000000000000000014 /* Resources */,
+				A6E000000000000000000115 /* Embed Foundation Extensions */,
+				A6E000000000000000000215 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A6E000000000000000000193 /* PBXTargetDependency */,
+				A6E000000000000000000293 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A6E000000000000000000030 /* GuitarMaster */,
 				A6E000000000000000000032 /* Core */,
+				A6E000000000000000000033 /* Shared */,
 			);
 			name = GuitarMaster;
 			productName = GuitarMaster;
@@ -150,6 +259,48 @@
 			productReference = A6E000000000000000000021 /* GuitarMasterTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		A6E000000000000000000110 /* GuitarMasterWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A6E000000000000000000160 /* Build configuration list for PBXNativeTarget "GuitarMasterWidgets" */;
+			buildPhases = (
+				A6E000000000000000000114 /* Sources */,
+				A6E000000000000000000113 /* Frameworks */,
+				A6E000000000000000000116 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A6E000000000000000000033 /* Shared */,
+				A6E000000000000000000130 /* GuitarMasterWidgets */,
+			);
+			name = GuitarMasterWidgets;
+			productName = GuitarMasterWidgets;
+			productReference = A6E000000000000000000111 /* GuitarMasterWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A6E000000000000000000210 /* GuitarMasterWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A6E000000000000000000260 /* Build configuration list for PBXNativeTarget "GuitarMasterWatch" */;
+			buildPhases = (
+				A6E000000000000000000214 /* Sources */,
+				A6E000000000000000000213 /* Frameworks */,
+				A6E000000000000000000216 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A6E000000000000000000033 /* Shared */,
+				A6E000000000000000000230 /* GuitarMasterWatch */,
+			);
+			name = GuitarMasterWatch;
+			productName = GuitarMasterWatch;
+			productReference = A6E000000000000000000211 /* GuitarMasterWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -166,6 +317,12 @@
 					A6E000000000000000000020 = {
 						CreatedOnToolsVersion = 16.0;
 						TestTargetID = A6E000000000000000000010;
+					};
+					A6E000000000000000000110 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					A6E000000000000000000210 = {
+						CreatedOnToolsVersion = 16.0;
 					};
 				};
 			};
@@ -185,6 +342,8 @@
 			targets = (
 				A6E000000000000000000010 /* GuitarMaster */,
 				A6E000000000000000000020 /* GuitarMasterTests */,
+				A6E000000000000000000110 /* GuitarMasterWidgets */,
+				A6E000000000000000000210 /* GuitarMasterWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -198,6 +357,20 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A6E000000000000000000024 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6E000000000000000000116 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6E000000000000000000216 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -221,6 +394,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A6E000000000000000000114 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6E000000000000000000214 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -228,6 +415,16 @@
 			isa = PBXTargetDependency;
 			target = A6E000000000000000000010 /* GuitarMaster */;
 			targetProxy = A6E000000000000000000090 /* PBXContainerItemProxy */;
+		};
+		A6E000000000000000000193 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A6E000000000000000000110 /* GuitarMasterWidgets */;
+			targetProxy = A6E000000000000000000192 /* PBXContainerItemProxy */;
+		};
+		A6E000000000000000000293 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A6E000000000000000000210 /* GuitarMasterWatch */;
+			targetProxy = A6E000000000000000000292 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -295,6 +492,34 @@
 			};
 			name = Release;
 		};
+		A6E000000000000000000161 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A6E000000000000000000045 /* Widgets.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A6E000000000000000000162 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A6E000000000000000000045 /* Widgets.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		A6E000000000000000000261 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A6E000000000000000000046 /* Watch.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A6E000000000000000000262 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A6E000000000000000000046 /* Watch.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -321,6 +546,24 @@
 			buildConfigurations = (
 				A6E000000000000000000071 /* Debug */,
 				A6E000000000000000000072 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A6E000000000000000000160 /* Build configuration list for PBXNativeTarget "GuitarMasterWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6E000000000000000000161 /* Debug */,
+				A6E000000000000000000162 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A6E000000000000000000260 /* Build configuration list for PBXNativeTarget "GuitarMasterWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6E000000000000000000261 /* Debug */,
+				A6E000000000000000000262 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

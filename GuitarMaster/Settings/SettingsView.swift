@@ -6,6 +6,9 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var confirmRestart = false
     @State private var confirmReset = false
+    @AppStorage("liveActivity") private var liveActivity = true
+    @AppStorage("watchMetronome") private var watchMetronome = true
+    @AppStorage("backingTracksInLessons") private var backingTracks = false
 
     var body: some View {
         NavigationStack {
@@ -45,6 +48,19 @@ struct SettingsView: View {
                         }
                     }
                     ReminderRow()
+                }
+
+                Section {
+                    Toggle("Lesson timer on the Lock Screen", isOn: $liveActivity)
+                    Toggle("Tap the beat on Apple Watch", isOn: $watchMetronome)
+                    Toggle(isOn: $backingTracks) {
+                        VStack(alignment: .leading) {
+                            Text("Backing band in chord lessons")
+                            Text("Bass and drums under timed chord steps, with headphones only.").font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                } header: { Text("Play along") } footer: {
+                    Text("The watch taps each beat of the metronome and count-ins, so you can keep time without listening for the click.")
                 }
 
                 Section {
