@@ -4,25 +4,36 @@ import SwiftUI
 struct LessonResultView: View {
     var lesson: Lesson
     var result: LessonResult
+    var score: Int? = nil
+    var best: Int? = nil
     var onAgain: (() -> Void)?
     var onDone: () -> Void
 
     var body: some View {
         ScrollView {
             VStack(spacing: DesignTokens.spaceLG) {
-                Image(systemName: result.isCleanPass ? "star.circle.fill" : "arrow.clockwise.circle.fill")
-                    .font(.system(size: 72))
-                    .foregroundStyle(result.isCleanPass ? DesignTokens.right : DesignTokens.close)
-                    .padding(.top, DesignTokens.spaceXL)
-                Text(result.isCleanPass ? "Nice work" : "Good practice")
-                    .font(DesignTokens.TypeStyle.hero)
-                Text(result.isCleanPass ? "\(lesson.title) is done. The next lesson is open." : "Play it again to unlock the next lesson — 80% of notes or chords right.")
-                    .multilineTextAlignment(.center).foregroundStyle(.secondary)
+                if let score {
+                    Image(systemName: "stopwatch.fill").font(.system(size: 72)).foregroundStyle(DesignTokens.accent)
+                        .padding(.top, DesignTokens.spaceXL)
+                    Text("\(score)").font(DesignTokens.TypeStyle.bigNumber(72))
+                    Text(score > (best ?? 0) ? "New best!" : "Best: \(best ?? 0)")
+                        .font(.title3).foregroundStyle(.secondary)
+                } else {
+                    Image(systemName: result.isCleanPass ? "star.circle.fill" : "arrow.clockwise.circle.fill")
+                        .font(.system(size: 72))
+                        .foregroundStyle(result.isCleanPass ? DesignTokens.right : DesignTokens.close)
+                        .padding(.top, DesignTokens.spaceXL)
+                    Text(result.isCleanPass ? "Nice work" : "Good practice")
+                        .font(DesignTokens.TypeStyle.hero)
+                    Text(result.isCleanPass ? "\(lesson.title) is done. The next lesson is open." : "Play it again to unlock the next lesson — 80% of notes or chords right.")
+                        .multilineTextAlignment(.center).foregroundStyle(.secondary)
+                }
 
                 HStack(spacing: DesignTokens.spaceSM) {
                     StatTile(title: "Right", value: percent(result.pitchAccuracy), symbol: "checkmark")
                     if let t = result.timingScore { StatTile(title: "On time", value: percent(t), symbol: "metronome") }
                     if let c = result.chordChangesPerMinute { StatTile(title: "Changes", value: "\(Int(c.rounded()))/min", symbol: "arrow.left.arrow.right") }
+                    if let s = result.strokeAccuracy { StatTile(title: "Strokes", value: percent(s), symbol: "arrow.up.arrow.down") }
                 }
 
                 let mistakes = Self.topMistakes(result.mistakes)

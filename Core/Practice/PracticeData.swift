@@ -9,12 +9,16 @@ struct PracticeData: Codable, Hashable, Sendable {
     var sessions: [PracticeSession] = []
     var placement: Placement.Outcome?
     var placementHistory: [PlacementRecord] = []
+    /// Best game scores by game id.
+    var gameBests: [String: Int] = [:]
 
     struct Profile: Codable, Hashable, Sendable {
         var hasCompletedOnboarding = false
         var dailyGoalMinutes = 15
         var isLeftHanded = false
         var reminderHour: Int?
+        /// Strum-direction hints in strumming lessons (experimental).
+        var checksStrokes = false
     }
 
     var activeGuitar: Guitar? {
@@ -162,5 +166,69 @@ struct PracticeStats: Sendable {
 
     var chordChangeRate: [Point] {
         sessions.compactMap { s in s.chordChangesPerMinute.map { Point(date: s.date, value: $0) } }
+    }
+}
+
+// Tolerant decoding: files from older versions (missing newer keys) still load.
+extension PracticeData {
+    enum CodingKeys: String, CodingKey {
+        case profile, guitars, activeGuitarID, lessons, sessions, placement, placementHistory, gameBests
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        profile = try c.decodeIfPresent(Profile.self, forKey: .profile) ?? Profile()
+        guitars = try c.decodeIfPresent([Guitar].self, forKey: .guitars) ?? []
+        activeGuitarID = try c.decodeIfPresent(UUID.self, forKey: .activeGuitarID)
+        lessons = try c.decodeIfPresent([String: LessonProgress].self, forKey: .lessons) ?? [:]
+        sessions = try c.decodeIfPresent([PracticeSession].self, forKey: .sessions) ?? []
+        placement = try c.decodeIfPresent(Placement.Outcome.self, forKey: .placement)
+        placementHistory = try c.decodeIfPresent([PlacementRecord].self, forKey: .placementHistory) ?? []
+        gameBests = try c.decodeIfPresent([String: Int].self, forKey: .gameBests) ?? [:]
+    }
+}
+
+extension PracticeData.Profile {
+    enum CodingKeys: String, CodingKey {
+        case hasCompletedOnboarding, dailyGoalMinutes, isLeftHanded, reminderHour, checksStrokes
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        hasCompletedOnboarding = try c.decodeIfPresent(Bool.self, forKey: .hasCompletedOnboarding) ?? false
+        dailyGoalMinutes = try c.decodeIfPresent(Int.self, forKey: .dailyGoalMinutes) ?? 15
+        isLeftHanded = try c.decodeIfPresent(Bool.self, forKey: .isLeftHanded) ?? false
+        reminderHour = try c.decodeIfPresent(Int.self, forKey: .reminderHour)
+        checksStrokes = try c.decodeIfPresent(Bool.self, forKey: .checksStrokes) ?? false
+    }
+}
+
+extension Guitar {
+    enum CodingKeys: String, CodingKey {
+        case id, name, tuning, referenceHz, capo, sensitivityGate, latencyOffset, lastTuned
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(name: try c.decodeIfPresent(String.self, forKey: .name) ?? "Guitar")
+        id = try c.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+        tuning = try c.decodeIfPresent(Tuning.self, forKey: .tuning) ?? .standard
+        referenceHz = try c.decodeIfPresent(Double.self, forKey: .referenceHz) ?? 440
+        capo = try c.decodeIfPresent(Int.self, forKey: .capo) ?? 0
+        sensitivityGate = try c.decodeIfPresent(Double.self, forKey: .sensitivityGate) ?? 0.004
+        latencyOffset = try c.decodeIfPresent(Double.self, forKey: .latencyOffset) ?? 0
+        lastTuned = try c.decodeIfPresent(Date.self, forKey: .lastTuned)
+    }
+}
+
+extension PracticeData {
+    /// Saves a game score; returns true for a new best.
+    @discardableResult
+    mutating func recordGame(_ id: String, score: Int) -> Bool {
+        guard score > (gameBests[id] ?? 0) else { return false }
+        gameBests[id] = score
+        return true
     }
 }

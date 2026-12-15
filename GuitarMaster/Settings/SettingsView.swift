@@ -29,6 +29,12 @@ struct SettingsView: View {
                     Stepper("Daily goal: \(app.data.profile.dailyGoalMinutes) min",
                             value: Binding(get: { app.data.profile.dailyGoalMinutes }, set: { app.setDailyGoal($0) }), in: 5...120, step: 5)
                     Toggle("Left-handed diagrams", isOn: Binding(get: { app.data.profile.isLeftHanded }, set: { app.setLeftHanded($0) }))
+                    Toggle(isOn: Binding(get: { app.data.profile.checksStrokes }, set: { app.setChecksStrokes($0) })) {
+                        VStack(alignment: .leading) {
+                            Text("Check strum direction")
+                            Text("Experimental: hints when a down or up strum is the wrong way.").font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
                     ReminderRow()
                 }
 

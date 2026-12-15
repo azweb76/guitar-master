@@ -38,6 +38,9 @@ final class LessonListener {
         guard let step = lesson.currentStep else { return }
         if step.needsChords {
             if let strum = strums.update(frame, chromaPower: engine.lastChromaPower, binHz: engine.chromaBinHz) {
+                if case .strumming = step, lesson.checksStrokes, let direction = stroke(at: strum.onsetTime) {
+                    emit(lesson.handle(stroke: direction.stroke, confidence: direction.confidence, onsetTime: strum.onsetTime))
+                }
                 emit(lesson.handle(strum: strum.observation, onsetTime: strum.onsetTime))
             }
         }
@@ -48,6 +51,14 @@ final class LessonListener {
             emit(lesson.handle(tunerMidi: raw.midi, cents: raw.cents))
         }
         emit(lesson.tick(now: frame.time))
+    }
+
+    /// Strum direction for the strum at `onsetTime`, using the chord the lesson expects there.
+    private func stroke(at onsetTime: Double) -> StrokeDetector.Result? {
+        guard let start = lesson.gridStart, let bpm = lesson.currentBPM,
+              let name = lesson.chord(atBeat: Int((onsetTime - start) / (60 / bpm))), let shape = ChordShape.named(name),
+              let clip = engine.samples(from: onsetTime - 0.1, to: onsetTime + 0.2) else { return nil }
+        return StrokeDetector.detect(clip, sampleRate: engine.sampleRate, frequencies: StrokeDetector.frequencies(for: shape, guitar: lesson.guitar))
     }
 
     private func note(_ event: NoteEvent) {

@@ -25,7 +25,7 @@ struct RootView: View {
         }
         .tint(DesignTokens.accent)
         .fullScreenCover(item: $app.activeLesson) { request in
-            LessonView(lesson: request.lesson, guitar: app.guitar) { result, seconds in
+            LessonView(lesson: request.lesson, guitar: app.guitar, checksStrokes: app.data.profile.checksStrokes) { result, seconds in
                 app.record(result, seconds: seconds, title: request.lesson.title)
             }
             .environmentObject(app)

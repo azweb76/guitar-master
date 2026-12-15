@@ -54,6 +54,8 @@ final class ListeningEngine {
     private var highPass: HighPass
 
     private var buffer: [Float]
+    /// The last second of (high-passed) audio, for strum-direction analysis.
+    private var history: [Float] = []
     private var pendingSinceHop = 0
     private var samplesFed = 0
     private var hopCount = 0
@@ -86,7 +88,17 @@ final class ListeningEngine {
         blanking.removeAll { $0.upperBound < currentTime - 1 }
     }
 
+    /// Recent audio between two engine times (nil if it's older than the last second or not yet heard).
+    func samples(from start: Double, to end: Double) -> [Float]? {
+        let historyStart = currentTime - Double(history.count) / sampleRate
+        guard start >= historyStart, end <= currentTime, end > start else { return nil }
+        let a = Int((start - historyStart) * sampleRate)
+        let b = min(history.count, Int((end - historyStart) * sampleRate))
+        return Array(history[a..<b])
+    }
+
     func reset() {
+        history = []
         buffer = [Float](repeating: 0, count: settings.chromaSize)
         pendingSinceHop = 0
         samplesFed = 0
@@ -111,6 +123,9 @@ final class ListeningEngine {
             highPass.process(&chunk)
             buffer.removeFirst(take)
             buffer.append(contentsOf: chunk)
+            history.append(contentsOf: chunk)
+            let cap = Int(sampleRate)
+            if history.count > cap + 4096 { history.removeFirst(history.count - cap) }
             pendingSinceHop += take
             samplesFed += take
             start += take

@@ -25,6 +25,10 @@ struct Lesson: Codable, Hashable, Identifiable, Sendable {
     var steps: [LessonStep]
     /// Minutes, roughly, for the Today card.
     var minutes: Int = 3
+    /// Games: seconds to clear as many steps as possible.
+    var timeLimit: Double? = nil
+
+    var isGame: Bool { timeLimit != nil }
 }
 
 /// One thing the lesson asks for. Untimed steps wait for you; timed steps run against the metronome.

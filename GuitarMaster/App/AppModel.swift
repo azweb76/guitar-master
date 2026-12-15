@@ -90,9 +90,20 @@ final class AppModel: ObservableObject {
     @discardableResult
     func record(_ result: LessonResult, seconds: Double, title: String) -> Bool {
         var first = false
-        change { first = $0.record(result, seconds: seconds, guitarID: guitar.id, kind: title) }
+        change { data in
+            if let score = result.score {
+                // Games count as practice time and keep a best score, but aren't curriculum lessons.
+                data.recordGame(result.lessonID, score: score)
+                data.sessions.append(PracticeSession(date: Date(), seconds: seconds, lessonID: nil, guitarID: guitar.id,
+                                                     pitchAccuracy: result.pitchAccuracy, mistakes: result.mistakes, kind: title))
+            } else {
+                first = data.record(result, seconds: seconds, guitarID: guitar.id, kind: title)
+            }
+        }
         return first
     }
+
+    func setChecksStrokes(_ on: Bool) { change { $0.profile.checksStrokes = on } }
 
     /// Time spent outside lessons (free play, tuner, metronome) counts toward the daily goal.
     func recordPractice(seconds: Double, kind: String) {

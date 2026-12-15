@@ -26,9 +26,9 @@ struct Performer {
         return synth.pluck(frequency: hz, duration: length, fundamentalWeight: midi < 50 ? 0.5 : 1)
     }
 
-    private mutating func strum(_ name: String, length: Double = 1.4) -> [Float] {
+    private mutating func strum(_ name: String, length: Double = 1.4, upstroke: Bool = false) -> [Float] {
         guard let shape = ChordShape.named(name) else { return [] }
-        return synth.strum(shape, tuning: soundingTuning, duration: length)
+        return synth.strum(shape, tuning: soundingTuning, duration: length, spread: 0.011, upstroke: upstroke)
     }
 
     private mutating func slips() -> Bool { slip > 0 && Double(rng.next() % 1000) / 1000 < slip }
@@ -100,12 +100,14 @@ struct Performer {
         case .strumming(let pattern, let chords, let bpm):
             let slot = 60 / bpm / 2
             let totalSlots = chords.count * 4 * 2 * 2
-            return (0..<totalSlots).compactMap { s in
-                guard pattern.slots[s % pattern.slots.count] != nil else { return nil }
+            let played = (0..<totalSlots).filter { pattern.slots[$0 % pattern.slots.count] != nil }
+            return played.enumerated().compactMap { i, s in
+                guard let stroke = pattern.slots[s % pattern.slots.count] else { return nil }
                 let chord = chords[(s / 8) % chords.count]
-                let nextChange = chords.count > 1 ? (s / 8 + 1) * 8 : totalSlots
-                let length = min(slot * 1.9, Double(nextChange - s) * slot - 0.02)
-                return Clip(offset: Double(s) * slot, samples: strum(chord, length: length))
+                // Each strum rings until the next one restarts the strings (or the hand lifts to change).
+                let next = i + 1 < played.count ? played[i + 1] : s + 2
+                let length = Double(next - s) * slot + 0.02
+                return Clip(offset: Double(s) * slot, samples: strum(chord, length: length, upstroke: stroke == .up))
             }
         case .tuneUp:
             return guitar.tuning.strings.indices.map { s in

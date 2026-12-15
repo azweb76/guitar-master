@@ -35,11 +35,17 @@ final class LessonModel: ObservableObject {
     /// Simulator: chance the synth guitar fumbles first (shows wrong/close feedback).
     static var simulatedSlip = 0.15
 
-    init(lesson: Lesson, guitar: Guitar, windowMs: Double = TimingGrade.learnMs) {
+    // Games
+    @Published private(set) var remaining: Double?
+    @Published private(set) var timeUp = false
+    private var gameTimer: Timer?
+
+    init(lesson: Lesson, guitar: Guitar, windowMs: Double = TimingGrade.learnMs, checksStrokes: Bool = false) {
         self.lesson = lesson
         self.guitar = guitar
         var engine = LessonEngine(lesson: lesson, guitar: guitar)
         engine.windowMs = windowMs
+        engine.checksStrokes = checksStrokes
         self.engine = engine
         performer = Performer(guitar: guitar, slip: Self.simulatedSlip, seed: UInt64(abs(lesson.id.hashValue % 10_000)) + 1)
     }
@@ -67,17 +73,40 @@ final class LessonModel: ObservableObject {
             }
             isListening = true
             stepBegan()
+            startGameTimer()
         } catch {
             self.error = error.localizedDescription
         }
     }
 
     func stop() {
+        gameTimer?.invalidate()
+        gameTimer = nil
         stopMetronome()
         input.stop()
         isListening = false
         let q = input.queue
         q.async { [weak self] in self?.listener = nil }
+    }
+
+    /// Games: steps cleared so far.
+    var score: Int { engine.outcomes.prefix(engine.stepIndex).filter { $0.correct > 0 }.count }
+
+    private func startGameTimer() {
+        guard let limit = lesson.timeLimit else { return }
+        let end = Date().addingTimeInterval(limit)
+        remaining = limit
+        gameTimer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                let left = max(0, end.timeIntervalSinceNow)
+                self.remaining = left
+                if left == 0 {
+                    self.gameTimer?.invalidate()
+                    self.timeUp = true
+                }
+            }
+        }
     }
 
     // MARK: Actions
@@ -100,6 +129,7 @@ final class LessonModel: ObservableObject {
     }
 
     var canDemo: Bool {
+        guard !lesson.isGame else { return false }
         switch engine.currentStep {
         case .note, .chord, .melody: true
         default: false

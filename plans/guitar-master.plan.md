@@ -39,6 +39,17 @@ Phased todos. Design and rationale: [docs/guitar-master-design.md](../docs/guita
 - [x] Tests: every lesson and placement level played end to end through the engine by the synth; engine, placement, streak, unlock rules
 - [ ] Fixture tests on Dan's real recordings (blocked on Phase 0 recordings)
 
-## Phase 2+
+## Phase 2 — Strokes, trouble spots, songs, games, richer Progress
+
+- [x] Strum direction (`StrokeDetector`: per-string rise order via Goertzel on strings no other string's harmonics cover). Synth: 100 % at 60 ms strums, 98 % at 40 ms, 80 % at 20 ms; unreliable when strums ring into each other, so lesson hints are behind **Settings → Check strum direction (experimental)**, advisory only
+- [x] Trouble spots from lesson mistakes, with a drill (Progress)
+- [x] Songs track (public domain): Down in the Valley, Amazing Grace, Oh! Susanna, When the Saints (melody + chords), House of the Rising Sun, Greensleeves
+- [x] Games: note finder, chord-change speed runs (60 s, best scores)
+- [x] Today's session: warm-up tune-up → next lesson → trouble spots → a song
+- [x] Richer Progress: per-guitar filter, 12-week practice calendar, records, chord misses, game bests
+- [x] Saved data decodes tolerantly (older files load after new fields are added)
+- [ ] Tune stroke detection on real strums (fixtures)
+
+## Phase 3+
 
 See the design doc §7.

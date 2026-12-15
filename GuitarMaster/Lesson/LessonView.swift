@@ -9,19 +9,22 @@ struct LessonView: View {
     var showsResult = true
     var onFinish: (LessonResult, Double) -> Void
 
-    init(lesson: Lesson, guitar: Guitar, showsResult: Bool = true, onFinish: @escaping (LessonResult, Double) -> Void) {
-        _model = StateObject(wrappedValue: LessonModel(lesson: lesson, guitar: guitar))
+    init(lesson: Lesson, guitar: Guitar, showsResult: Bool = true, checksStrokes: Bool = false,
+         onFinish: @escaping (LessonResult, Double) -> Void) {
+        _model = StateObject(wrappedValue: LessonModel(lesson: lesson, guitar: guitar, checksStrokes: checksStrokes))
         self.showsResult = showsResult
         self.onFinish = onFinish
     }
 
     @State private var finished: (LessonResult, Double)?
+    @State private var bestBefore: Int?
 
     var body: some View {
         NavigationStack {
             Group {
                 if let finished, showsResult {
-                    LessonResultView(lesson: model.lesson, result: finished.0, onAgain: nil) { dismiss() }
+                    LessonResultView(lesson: model.lesson, result: finished.0, score: model.lesson.isGame ? model.score : nil,
+                                     best: bestBefore, onAgain: nil) { dismiss() }
                 } else {
                     playing
                 }
@@ -39,7 +42,13 @@ struct LessonView: View {
                     VStack(spacing: 2) {
                         Text(model.lesson.title).font(.headline)
                         if finished == nil {
-                            ProgressView(value: model.engine.progress).frame(width: 140)
+                            if let remaining = model.remaining {
+                                Text("\(Int(remaining.rounded(.up)))s · \(model.score)")
+                                    .font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                                    .accessibilityLabel("\(Int(remaining)) seconds left, score \(model.score)")
+                            } else {
+                                ProgressView(value: model.engine.progress).frame(width: 140)
+                            }
                         }
                     }
                 }
@@ -47,13 +56,18 @@ struct LessonView: View {
         }
         .task { await model.start() }
         .onDisappear { model.stop() }
-        .onChange(of: model.engine.isFinished) { _, done in
-            guard done, finished == nil else { return }
-            model.stop()
-            let result = (model.engine.result, model.elapsed)
-            onFinish(result.0, result.1)
-            withAnimation { finished = result }
-        }
+        .onChange(of: model.timeUp) { _, up in if up { finish() } }
+        .onChange(of: model.engine.isFinished) { _, done in if done { finish() } }
+    }
+
+    private func finish() {
+        guard finished == nil else { return }
+        model.stop()
+        var result = (model.engine.result, model.elapsed)
+        if model.lesson.isGame { result.0.score = model.score }
+        bestBefore = app.data.gameBests[model.lesson.id]
+        onFinish(result.0, result.1)
+        withAnimation { finished = result }
     }
 
     private var playing: some View {

@@ -37,6 +37,8 @@ struct StepOutcome: Codable, Hashable, Sendable {
     var mistakes: [String] = []
     var changesOnTime = 0
     var seconds: Double = 0
+    var strokesChecked = 0
+    var strokesRight = 0
 }
 
 /// A finished lesson's scores (PianoMaster's: pitch accuracy + timing; clean pass unlocks the next lesson).
@@ -46,6 +48,10 @@ struct LessonResult: Codable, Hashable, Sendable {
     var timingScore: Double?
     var chordChangesPerMinute: Double?
     var mistakes: [String]
+    /// Share of checked strums in the right direction (strumming lessons; advisory).
+    var strokeAccuracy: Double? = nil
+    /// Games: steps cleared before time ran out.
+    var score: Int? = nil
 
     var isCleanPass: Bool { pitchAccuracy >= 0.8 && (timingScore ?? 1) >= 0.6 }
 }
@@ -57,6 +63,8 @@ struct LessonEngine: Sendable {
     let guitar: Guitar
     var windowMs = TimingGrade.learnMs
     var chordSettings = ChromaMatcher.Settings()
+    /// Strum-direction hints (experimental, off by default until tuned on real strums).
+    var checksStrokes = false
 
     private(set) var stepIndex = 0
     private(set) var outcomes: [StepOutcome]
@@ -303,6 +311,23 @@ struct LessonEngine: Sendable {
         return LessonFeedback(grade: .wrong, message: "Extra strum — that one's a miss")
     }
 
+    /// Strum direction heard for a strum (from `StrokeDetector`). Advisory: a wrong direction is
+    /// "close" with a hint and is counted separately; it never fails the lesson.
+    mutating func handle(stroke: StrumPattern.Stroke, confidence: Double, onsetTime: Double) -> LessonFeedback? {
+        guard checksStrokes, case .strumming(let pattern, _, let bpm) = currentStep, let start = gridStart, confidence >= 0.75 else { return nil }
+        let slotDur = 60 / bpm / 2
+        let t = onsetTime - guitar.latencyOffset
+        let slot = Int(((t - start) / slotDur).rounded())
+        guard slot >= 0, slot < totalBeats * 2, abs(t - start - Double(slot) * slotDur) < slotDur / 3,
+              let wanted = pattern.slots[slot % pattern.slots.count] else { return nil }
+        outcomes[stepIndex].strokesChecked += 1
+        if stroke == wanted {
+            outcomes[stepIndex].strokesRight += 1
+            return nil
+        }
+        return LessonFeedback(grade: .close, message: wanted == .down ? "That one's a downstroke" : "That one's an upstroke")
+    }
+
     /// Beats in the current timed step.
     var totalBeats: Int {
         switch currentStep {
@@ -397,6 +422,10 @@ struct LessonEngine: Sendable {
             pitchAccuracy: attempts == 0 ? 1 : Double(correct) / Double(attempts),
             timingScore: credits.isEmpty ? nil : credits.reduce(0, +) / Double(credits.count),
             chordChangesPerMinute: minutes > 0 ? Double(changes) / minutes : nil,
-            mistakes: graded.flatMap(\.mistakes))
+            mistakes: graded.flatMap(\.mistakes),
+            strokeAccuracy: {
+                let checked = outcomes.reduce(0) { $0 + $1.strokesChecked }
+                return checked >= 4 ? Double(outcomes.reduce(0) { $0 + $1.strokesRight }) / Double(checked) : nil
+            }())
     }
 }

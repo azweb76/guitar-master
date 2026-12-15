@@ -2,9 +2,28 @@ import SwiftUI
 
 /// Practice tab: free play, metronome, chord library, and the listening lab (the Phase 0 spike).
 struct PracticeView: View {
+    @EnvironmentObject private var app: AppModel
+
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    Button { app.start(DailySession.build(data: app.data, guitar: app.guitar)) } label: {
+                        Label("Today's session", systemImage: "list.bullet.clipboard")
+                    }
+                } footer: {
+                    Text("Warm-up, your next lesson, your trouble spots and a song.")
+                }
+                Section("Games") {
+                    gameRow("Note finder", id: Games.noteFinderID, symbol: "scope") {
+                        app.start(Games.noteFinder(guitar: app.guitar))
+                    }
+                    ForEach(Games.speedRunPairs, id: \.0) { a, b in
+                        gameRow("\(a) ↔ \(b) speed run", id: Games.speedRunID(a, b), symbol: "stopwatch") {
+                            app.start(Games.speedRun(a, b))
+                        }
+                    }
+                }
                 Section {
                     NavigationLink { FreePlayView() } label: {
                         Label("Free play", systemImage: "waveform")
@@ -26,6 +45,18 @@ struct PracticeView: View {
             }
             .navigationTitle("Practice")
             .toolbar { ToolbarItem(placement: .topBarTrailing) { GuitarSwitcher() } }
+        }
+    }
+
+    private func gameRow(_ title: String, id: String, symbol: String, start: @escaping () -> Void) -> some View {
+        Button(action: start) {
+            HStack {
+                Label(title, systemImage: symbol)
+                Spacer()
+                if let best = app.data.gameBests[id] {
+                    Text("Best \(best)").font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                }
+            }
         }
     }
 }

@@ -23,6 +23,13 @@ struct TodayView: View {
                     if let next = app.data.nextLesson {
                         NextLessonCard(lesson: next)
                     }
+                    Button {
+                        app.start(DailySession.build(data: app.data, guitar: app.guitar))
+                    } label: {
+                        Label("Today's session — warm-up, lesson, trouble spots, a song", systemImage: "list.bullet.clipboard")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered).controlSize(.large)
 
                     Text("Quick start").font(.headline).padding(.top, DesignTokens.spaceSM)
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: DesignTokens.spaceSM) {
