@@ -130,7 +130,7 @@ final class LessonModel: ObservableObject {
 
     var canDemo: Bool {
         guard !lesson.isGame else { return false }
-        switch engine.currentStep {
+        return switch engine.currentStep {
         case .note, .chord, .melody: true
         default: false
         }
